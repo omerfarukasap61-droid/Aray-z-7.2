@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hastasindan.com - AI Vaka Sınıflandırması</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container">
+            <h1 class="logo">hastasindan.com</h1>
+            <nav>
+                <ul>
+                    <li><a href="#" class="nav-link" id="login-link">Giriş Yap</a></li>
+                    <li><a href="#" class="nav-link" id="register-link">Kayıt Ol</a></li>
+                    <li><a href="#" class="btn-primary">Yeni Vaka Yükle</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container content-area">
+
+        <aside class="filters">
+            <h2>Vaka Filtreleri</h2>
+            <form id="filter-form">
+
+                <details class="filter-category">
+                    <summary>Hemogram</summary>
+                    <div class="filter-content">
+                        <div class="filter-subgroup">
+                            <label>RBC (Kırmızı Kan Hücresi Sayısı):</label>
+                            <div class="range-inputs">
+                                <input type="number" placeholder="Min" step="0.01">
+                                <input type="number" placeholder="Max" step="0.01">
+                            </div>
+                        </div>
+                        <div class="filter-subgroup">
+                            <label>HGB (Hemoglobin):</label>
+                            <div class="range-inputs">
+                                <input type="number" placeholder="Min" step="0.1">
+                                <input type="number" placeholder="Max" step="0.1">
+                            </div>
+                        </div>
+                        <div class="filter-subgroup">
+                            <label>HCT (Hematokrit):</label>
+                            <div class="range-inputs">
+                                <input type="number" placeholder="Min" step="0.1">
+                                <input type="number" placeholder="Max" step="0.1">
+                            </div>
+                        </div>
+                        <div class="filter-subgroup">
+                            <label>MCV (Ort. Korpusküler Hacim):</label>
+                            <div class="range-inputs">
+                                <input type="number" placeholder="Min" step="0.1">
+                                <input type="number" placeholder="Max" step="0.1">
+                            </div>
+                        </div>
+                        <div class="filter-subgroup">
+                            <label>MCH (Ort. Korpusküler Hemoglobin):</label>
+                            <div class="range-inputs">
+                                <input type="number" placeholder="Min" step="0.1">
+                                <input type="number" placeholder="Max" step="0.1">
+                            </div>
+                        </div>
+                        <div class="filter-subgroup">
+                            <label>MCHC (Ort. Korp. HGB Kons.):</label>
+                            <div class="range-inputs">
+                                <input type="number" placeholder="Min" step="0.1">
+                                <input type="number" placeholder="Max" step="0.1">
+                            </div>
+                        </div>
+                        <div class="filter-subgroup">
+                            <label>RDW (Kırmızı Hücre Dağılım Gen.):</label>
+                            <div class="range-inputs">
+                                <input type="number" placeholder="Min" step="0.1">
+                                <input type="number" placeholder="Max" step="0.1">
+                            </div>
+                        </div>
+                        <div class="filter-subgroup">
+                            <label>WBC (Beyaz Kan Hücresi Sayısı):</label>
+                            <div class="range-inputs">
+                                <input type="number" placeholder="Min" step="0.01">
+                                <input type="number" placeholder="Max" step="0.01">
+                            </div>
+                        </div>
+                        <div class="filter-subgroup">
+                            <label>Nötrofil (NEU):</label>
+                            <div class="range-inputs">
+                                <input type="number" placeholder="Min" step="0.1">
+                                <input type="number" placeholder="Max" step="0.1">
+                            </div>
+                        </div>
+                        <div class="filter-subgroup">
+                            <label>Lenfosit (LYM):</label>
+                            <div class="range-inputs">
+                                <input type="number" placeholder="Min" step="0.1">
+                                <input type="number" placeholder="Max" step="0.1">
+                            </div>
+                        </div>
+                        <div class="filter-subgroup">
+                            <label>Monosit (MON):</label>
+                            <div class="range-inputs">
+                                <input type="number" placeholder="Min" step="0.1">
+                                <input type="number" placeholder="Max" step="0.1">
+                            </div>
+                        </div>
+                        <div class="filter-subgroup">
+                            <label>Eozinofil (EOS):</label>
+                            <div class="range-inputs">
+                                <input type="number" placeholder="Min" step="0.01">
+                                <input type="number" placeholder="Max" step="0.01">
+                            </div>
+                        </div>
+                        <div class="filter-subgroup">
+                            <label>Bazofil (BAS):</label>
+                            <div class="range-inputs">
+                                <input type="number" placeholder="Min" step="0.01">
+                                <input type="number" placeholder="Max" step="0.01">
+                            </div>
+                        </div>
+                        <div class="filter-subgroup">
+                            <label>PLT (Trombosit Sayısı):</label>
+                            <div class="range-inputs">
+                                <input type="number" placeholder="Min" step="1">
+                                <input type="number" placeholder="Max" step="1">
+                            </div>
+                        </div>
+                        <div class="filter-subgroup">
+                            <label>MPV (Ortalama Trombosit Hacmi):</label>
+                            <div class="range-inputs">
+                                <input type="number" placeholder="Min" step="0.1">
+                                <input type="number" placeholder="Max" step="0.1">
+                            </div>
+                        </div>
+                        <div class="filter-subgroup">
+                            <label>PDW (Trombosit Dağılım Gen.):</label>
+                            <div class="range-inputs">
+                                <input type="number" placeholder="Min" step="0.1">
+                                <input type="number" placeholder="Max" step="0.1">
+                            </div>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="filter-category">
+                    <summary>Biyokimya</summary>
+                    <div class="filter-content">
+                        <details class="filter-subcategory">
+                            <summary>Böbrek Fonksiyonları</summary>
+                            <div class="filter-content">
+                                </div>
+                        </details>
+                        </div>
+                </details>
+
+                <details class="filter-category">
+                    <summary>Sosyodemografik Durum</summary>
+                    <div class="filter-content">
+                        <div class="filter-subgroup">
+                            <label>Yaş:</label>
+                            <div class="range-inputs">
+                                <input type="number" placeholder="Min" step="1">
+                                <input type="number" placeholder="Max" step="1">
+                            </div>
+                        </div>
+                        <div class="filter-subgroup">
+                            <label>Cinsiyet:</label>
+                            <input type="text" placeholder="Örn: Kadın / Erkek">
+                        </div>
+                        <div class="filter-subgroup">
+                            <label>Medeni Durum:</label>
+                            <input type="text" placeholder="Örn: Bekar / Evli">
+                        </div>
+                        <div class="filter-subgroup">
+                            <label>Uyruk:</label>
+                            <input type="text" placeholder="Örn: T.C.">
+                        </div>
+                        <div class="filter-subgroup">
+                            <label>Sosyoekonomik Durum:</label>
+                            <input type="text" placeholder="Örn: Orta / Düşük">
+                        </div>
+                    </div>
+                </details>
+
+                <details class="filter-category">
+                    <summary>Polikliniğe Başvuru Şikayeti</summary>
+                    <div class="filter-content">
+                        <div class="filter-subgroup">
+                            <label for="sikayet_text">Şikayet Detayları:</label>
+                            <textarea id="sikayet_text" rows="5" placeholder="Hastanın şikayetini buraya yazın..."></textarea>
+                        </div>
+                    </div>
+                </details>
+
+                <button type="submit" class="btn-filter">Vakaları Getir</button>
+            </form>
+        </aside>
+
+        <section class="listings">
+            <h2>Vaka Sonuçları</h2>
+            <div class="welcome-message">
+                <p>Hoşgeldiniz, başlamak için filtreleme yapın.</p>
+            </div>
+        </section>
+    </main>
+
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Giriş Yap</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-email">E-posta:</label>
+                    <input type="email" id="login-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Şifre:</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <button type="submit" class="btn-primary">Giriş</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="register-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Kayıt Ol</h2>
+            <form id="register-form">
+                <div class="form-group">
+                    <label for="register-email">E-posta:</label>
+                    <input type="email" id="register-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Şifre:</label>
+                    <input type="password" id="register-password" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password-confirm">Şifre Tekrar:</label>
+                    <input type="password" id="register-password-confirm" required>
+                </div>
+                <button type="submit" class="btn-primary">Kayıt Ol</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
